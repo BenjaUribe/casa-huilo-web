@@ -27,3 +27,11 @@ Vite mostrará la dirección local para abrir el sitio en el navegador.
 - `index.html`: documento principal.
 - `src/main.js`: punto de entrada y contenido inicial.
 - `src/style.css`: estilos y diseño responsive.
+- `amulen.html`: página de Cafetería Amulén, accesible mediante el botón flotante con el logo desde ambas páginas.
+- `src/amulen.js` y `src/amulen.css`: contenido y estilos de la cafetería.
+
+## Contenido por completar
+
+La página de Casa Huilo incluye imágenes referenciales y un mapa con sus coordenadas. Sus servicios, WhatsApp e Instagram ya están cargados; falta agregar el correo, los detalles de capacidad y tipo de habitación, y los videos de la galería. Las fotos del carrusel y de la galería se configuran al inicio de `src/main.js`.
+
+La página de Cafetería Amulén muestra el horario indicado, la dirección proporcionada y accesos directos a Google Maps y Waze. El marcador del mapa insertado es una referencia del pueblo.
