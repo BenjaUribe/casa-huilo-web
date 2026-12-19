@@ -20,7 +20,7 @@
 }
 
 body {
-  min-width: 320px;
+  min-width: 0;
   min-height: 100vh;
   margin: 0;
   padding: 0 clamp(20px, 6vw, 88px);
@@ -101,12 +101,13 @@ a {
 
 .cafe-page {
   width: min(1050px, 100%);
+  min-width: 0;
   margin: 0 auto;
 }
 
 .cafe-hero {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   align-items: center;
   gap: clamp(36px, 8vw, 100px);
   min-height: 470px;
@@ -168,7 +169,8 @@ h1 {
 .hours-card {
   display: flex;
   width: fit-content;
-  min-width: 270px;
+  max-width: 100%;
+  min-width: min(270px, 100%);
   align-items: center;
   gap: 16px;
   padding: 18px 22px;
@@ -205,7 +207,7 @@ h1 {
 
 .location-section {
   display: grid;
-  grid-template-columns: 0.8fr 1.2fr;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   align-items: center;
   gap: 40px;
   padding: 38px;
@@ -274,6 +276,144 @@ h2 {
   background: #e8e4dd;
 }
 
+.cafe-gallery {
+  margin-top: 42px;
+  padding: clamp(24px, 4vw, 40px);
+  border: 1px solid rgb(48 41 37 / 12%);
+  background: rgb(255 255 255 / 54%);
+}
+
+.gallery-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 22px;
+}
+
+.gallery-heading h2 {
+  margin-bottom: 0;
+}
+
+.gallery-description {
+  max-width: 310px;
+  margin-bottom: 3px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.cafe-carousel {
+  position: relative;
+  display: grid;
+  min-height: clamp(300px, 36vw, 390px);
+  place-items: center;
+  overflow: hidden;
+  background: #e8e0d6;
+}
+
+.cafe-carousel::after {
+  position: absolute;
+  inset: 55% 0 0;
+  background: linear-gradient(transparent, rgb(31 24 20 / 58%));
+  content: "";
+  pointer-events: none;
+}
+
+.cafe-carousel-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(65vh, 520px);
+  object-fit: contain;
+}
+
+.cafe-carousel-caption {
+  position: absolute;
+  z-index: 1;
+  bottom: 20px;
+  left: 24px;
+  margin: 0;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cafe-carousel-control {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  place-items: center;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 92%);
+  color: var(--wine-dark);
+  cursor: pointer;
+  font-size: 28px;
+  line-height: 1;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.cafe-carousel-control:hover {
+  transform: translateY(-50%) scale(1.06);
+  background: white;
+}
+
+.cafe-carousel-control:focus-visible,
+.cafe-carousel-dot:focus-visible {
+  outline: 3px solid var(--wine);
+  outline-offset: 3px;
+}
+
+.cafe-carousel-control.previous {
+  left: 16px;
+}
+
+.cafe-carousel-control.next {
+  right: 16px;
+}
+
+.cafe-carousel-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 15px;
+}
+
+.cafe-carousel-dots {
+  display: flex;
+  gap: 9px;
+}
+
+.cafe-carousel-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #d8cfc6;
+  cursor: pointer;
+}
+
+.cafe-carousel-dot.is-active {
+  background: var(--wine);
+}
+
+.cafe-carousel-count {
+  color: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.location-section {
+  margin-top: 42px;
+}
+
 .cafe-footer {
   min-height: 75px;
   margin-top: 45px;
@@ -322,6 +462,46 @@ h2 {
     gap: 22px;
     padding: 25px;
   }
+
+  .cafe-gallery {
+    margin-top: 32px;
+    padding: 22px;
+  }
+
+  .gallery-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .gallery-description {
+    margin: 0;
+  }
+
+  .cafe-carousel {
+    min-height: clamp(220px, 70vw, 340px);
+  }
+
+  .cafe-carousel-image {
+    max-height: min(70vh, 480px);
+  }
+
+  .cafe-carousel-control.previous {
+    left: 10px;
+  }
+
+  .cafe-carousel-control.next {
+    right: 10px;
+  }
+
+  .cafe-carousel-caption {
+    bottom: 16px;
+    left: 16px;
+  }
+
+  .location-section {
+    margin-top: 32px;
+  }
 }
 
 @media (max-width: 420px) {
@@ -337,8 +517,38 @@ h2 {
     padding: 19px;
   }
 
+  .cafe-gallery {
+    padding: 18px;
+  }
+
   .cafe-map {
     height: 240px;
+  }
+}
+
+@media (max-width: 360px) {
+  body {
+    padding: 0 12px;
+  }
+
+  .location-section {
+    padding: 15px;
+  }
+
+  .cafe-gallery {
+    padding: 14px;
+  }
+
+  .gallery-heading {
+    gap: 8px;
+  }
+
+  .cafe-carousel-control.previous {
+    left: 7px;
+  }
+
+  .cafe-carousel-control.next {
+    right: 7px;
   }
 }
 
