@@ -37,7 +37,7 @@ document.querySelector("#app").innerHTML = `
         <div class="map-actions" aria-label="Cómo llegar a Cafetería Amulén">
           <a
             class="map-action google-map-link"
-            href="https://www.google.com/maps/search/?api=1&query=Camino+Internacional+s%2Fn%2C+5210000+Puerto+Fuy%2C+Panguipulli%2C+Los+R%C3%ADos"
+            href="https://maps.app.goo.gl/ZUhvc7kJuGyfEVP49"
             target="_blank"
             rel="noreferrer"
           >Google Maps <span aria-hidden="true">↗</span></a>

@@ -83,7 +83,7 @@ document.querySelector("#app").innerHTML = `
         <div class="map-actions" aria-label="Abrir ubicación de Casa Huilo">
           <a
             class="map-action google-map-link"
-            href="https://www.google.com/maps/search/?api=1&query=-39.8270494%2C-71.9800103"
+            href="https://maps.app.goo.gl/hPSwc15GGVJUstCE9"
             target="_blank"
             rel="noreferrer"
           >Google Maps <span aria-hidden="true">↗</span></a>
